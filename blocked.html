@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Blocked - AI Focus Mode</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    h1 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .blocked-url {
+      color: #667eea;
+      font-size: 16px;
+      word-break: break-all;
+      margin: 20px 0;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border: 2px solid #e9ecef;
+    }
+
+    .message {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn-secondary {
+      background: #f8f9fa;
+      color: #333;
+      border: 2px solid #e9ecef;
+    }
+
+    .btn-secondary:hover {
+      background: #e9ecef;
+      border-color: #dee2e6;
+    }
+
+    .work-context {
+      margin-top: 20px;
+      padding: 12px;
+      background: #e7f3ff;
+      border-radius: 8px;
+      color: #0066cc;
+      font-size: 14px;
+    }
+
+    .focus-icon {
+      display: inline-block;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🚫</div>
+    <h1>Site Blocked</h1>
+    <div class="blocked-url" id="blockedUrl"></div>
+    <p class="message">
+      This site has been blocked to help you stay focused on your work.
+      <span class="focus-icon">✨</span> Your focus mode is active!
+    </p>
+    <div class="work-context" id="workContext" style="display: none;"></div>
+    <div class="buttons">
+      <button class="btn btn-primary" id="goBackBtn">Go Back</button>
+      <button class="btn btn-secondary" id="manageBtn">Manage Blocked Sites</button>
+    </div>
+  </div>
+
+  <script>
+    // Get blocked URL from query parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const blockedUrl = urlParams.get('url') || 'this site';
+    
+    document.getElementById('blockedUrl').textContent = blockedUrl;
+
+    // Get work context from chrome storage
+    chrome.storage.local.get(['workContext'], (result) => {
+      const workContext = result.workContext;
+      if (workContext) {
+        const workContextDiv = document.getElementById('workContext');
+        workContextDiv.textContent = `Current focus: ${workContext}`;
+        workContextDiv.style.display = 'block';
+      }
+    });
+
+    // Go back button
+    document.getElementById('goBackBtn').addEventListener('click', () => {
+      window.history.back();
+    });
+
+    // Manage blocked sites button
+    document.getElementById('manageBtn').addEventListener('click', () => {
+      // Open extension popup in a new tab
+      chrome.runtime.sendMessage({ type: 'OPEN_POPUP' }, (response) => {
+        if (chrome.runtime.lastError || !response?.ok) {
+          console.error('Error opening popup:', chrome.runtime.lastError);
+        }
+      });
+    });
+
+    // Listen for messages from background script
+    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+      if (message.type === 'UPDATE_BLOCKED_URL') {
+        document.getElementById('blockedUrl').textContent = message.url;
+      }
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "IntelliAssist",
+  "description": "Stay focused with AI-powered site blocking",
+  "version": "1.0",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI focus Mode"
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "webNavigation",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

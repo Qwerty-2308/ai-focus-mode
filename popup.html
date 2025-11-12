@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Focus Mode</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <div class="icon">✨</div>
+      <h1>AI Mode</h1>
+      <p>Stay focused, stay productive</p>
+    </header>
+    <main>
+      <div class="toggle-section">
+        <div class="toggle-container">
+          <input type="checkbox" id="focusToggle" class="toggle-input" />
+          <label for="focusToggle" class="toggle-label">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <label for="focusToggle" class="toggle-text">Focus Mode</label>
+      </div>
+      
+      <div class="section">
+        <label class="section-label">What are you working on?</label>
+        <div class="input-group">
+          <input type="text" id="workContextInput" class="text-input" placeholder="e.g., learning react" />
+          <button class="btn-primary" id="saveWorkContextBtn">Save</button>
+        </div>
+        <div id="workContextDisplay" class="work-context-display"></div>
+      </div>
+      
+      <div class="section">
+        <label class="section-label">AI Auto Block</label>
+        <div class="input-group">
+          <input type="checkbox" id="aiAutoBlockToggle" class="toggle-input" />
+          <label for="aiAutoBlockToggle" class="toggle-text">Enable AI auto-blocking of non-work sites</label>
+        </div>
+      </div>
+      
+      <div class="section">
+        <label class="section-label">Add site or keyword to block</label>
+        <div class="input-group">
+          <input type="text" id="siteInput" class="text-input" placeholder="e.g., facebook.com or facebook" />
+          <button class="btn-primary" id="addSiteBtn">Add</button>
+        </div>
+        <p class="help-text">Blocks any URL containing this keyword</p>
+      </div>
+
+      <div class="section">
+        <label class="section-label">Blocked Sites</label>
+        <div id="blockedSitesList" class="blocked-sites-list">
+          <p class="empty-state">No sites blocked yet</p>
+        </div>
+      </div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
