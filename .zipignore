@@ -1,0 +1,34 @@
+# Files to exclude when creating ZIP for Chrome Web Store
+
+# Development files
+node_modules/
+.git/
+.gitignore
+*.md
+!PRIVACY_POLICY.md
+
+# Documentation (keep only what's needed)
+notes.md
+PUBLISHING_GUIDE.md
+STORE_LISTING.md
+.zipignore
+
+# Unnecessary folders
+gemini/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build/test files (if any)
+*.log
+dist/
+build/
+
