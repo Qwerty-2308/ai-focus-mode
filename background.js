@@ -597,5 +597,3 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
 chrome.tabs.onRemoved.addListener((tabId) => {
   redirectingTabs.delete(tabId);
 });
-
-
